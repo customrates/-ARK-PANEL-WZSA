@@ -1,350 +1,429 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARK PANEL · BY WZSA ALEMÁN</title>
-  <style>
-    :root {
-      --bg: #0b120d;
-      --card: #152219;
-      --card-2: #101a13;
-      --border: #2c4433;
-      --accent: #d4af37;
-      --accent-soft: #5c6e46;
-      --text: #e9efe9;
-      --muted: #9fb0a3;
-      --danger: #7a2d2d;
-      --ok: #2e6b3e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 40px;
-    }
-    header {
-      background: linear-gradient(180deg, #132418, #0c150e);
-      border-bottom: 1px solid var(--border);
-      padding: 22px 16px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 1.6rem; letter-spacing: 2px; color: var(--accent); }
-    header p { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); letter-spacing: 1px; }
-    .container { max-width: 780px; margin: 16px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
-    label { display: block; font-size: 0.9rem; margin: 10px 0 4px; color: var(--text); }
-    .hint { font-size: 0.78rem; color: var(--accent); margin-bottom: 5px; }
-    input, textarea {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 10px; color: var(--text); padding: 11px 12px; font-size: 0.95rem;
-    }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 150px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-    button {
-      background: var(--accent-soft); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 14px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
-    }
-    button.primary { background: var(--ok); }
-    button.danger { background: var(--danger); }
-    button.small { padding: 6px 10px; font-size: 0.82rem; }
-    .console {
-      background: #090f0b; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem;
-      white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; margin-top: 10px;
-    }
-    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    summary { cursor: pointer; font-weight: 700; color: var(--accent); }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #233829; color: var(--accent); margin-left: 6px; }
-    .profile-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; flex-wrap: wrap; }
-    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
-    .msg { margin-top: 8px; font-size: 0.88rem; color: var(--accent); }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Nitrado - ARK Mobile</title>
+<style>
+  :root {
+    --bg:#090e0d; --card:rgba(18,27,24,.94); --card-2:#17231f; --border:#34463b;
+    --text:#edf2e8; --muted:#a6b4a5; --accent:#c18a3b; --success:#4b9564;
+    --danger:#a94b42; --warn:#d5a344;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(ellipse at 50% -12%, rgba(91,123,72,.30), transparent 48%),
+      radial-gradient(ellipse at 100% 35%, rgba(143,104,48,.12), transparent 36%),
+      linear-gradient(145deg,#080d0c 0%,#101a16 48%,#090e0d 100%);
+    background-attachment:fixed; color:var(--text); line-height:1.4;
+  }
+  body::before {
+    content:"SURVIVAL • TAME • BUILD • EXPLORE";
+    display:block; text-align:center; color:#d2a45d; letter-spacing:.22em;
+    font-size:.62rem; font-weight:800; margin:4px 0 9px;
+  }
+  h1 {
+    color:#f1d6a4; font-size:1.45rem; letter-spacing:.055em; text-transform:uppercase;
+    margin:0 0 4px; text-align:center; text-shadow:0 2px 0 #352718,0 0 22px rgba(193,138,59,.25);
+  }
+  .subtitle { text-align:center; color:#b6c2ae; font-size:.85rem; margin-bottom:14px; letter-spacing:.04em; }
+  .card {
+    background:linear-gradient(145deg,rgba(25,37,31,.97),rgba(15,23,20,.97));
+    border:1px solid #435744; border-radius:13px; padding:14px; margin-bottom:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,.24); position:relative; overflow:hidden;
+  }
+  .card::before {
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:linear-gradient(#d0a052,#547c54); opacity:.85;
+  }
+  .card h2 { font-size:1rem; margin:0 0 10px; color:#e8c58b; border-bottom:1px solid #405044; padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:480px){ .grid { grid-template-columns:1fr; } }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  label { font-size:.8rem; color:var(--muted); }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    width:100%; padding:9px 10px; background:#0d1713; border:1px solid #3b4c40;
+    border-radius:8px; color:var(--text); font-size:.9rem;
+  }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#c18a3b; box-shadow:0 0 0 2px rgba(193,138,59,.13); }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button {
+    flex:1; min-width:120px; padding:10px 12px; border:1px solid rgba(239,199,130,.24); border-radius:8px;
+    font-weight:600; font-size:.88rem; cursor:pointer; color:#fff;
+    background:linear-gradient(180deg,#b98743,#8b602d);
+  }
+  button:disabled { opacity:.5; }
+  .btn-success { background:linear-gradient(180deg,#568b5d,#376b49); }
+  .btn-danger { background:linear-gradient(180deg,#a95649,#79372f); }
+  .btn-secondary { background:linear-gradient(180deg,#46564a,#303d34); }
+  .btn-warn { background:linear-gradient(180deg,#dfb45e,#b17d35); color:#17130b; }
+  .small { padding:6px 10px; font-size:.78rem; min-width:0; flex:0 0 auto; }
+  .hint { font-size:.78rem; color:var(--muted); margin:0 0 10px; }
+  .msg { font-size:.82rem; color:#e0b866; margin-top:8px; }
+  .hidden { display:none; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.72rem; background:#233829; color:#f1d6a4; margin-left:6px; }
+  .profile-item {
+    display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    background:#0d1713; border:1px solid #3b4c40; border-radius:8px; padding:9px 10px; margin-top:8px;
+  }
+
+  details.group { border:1px solid #405345; border-radius:10px; margin-bottom:10px; background:#14201a; }
+  details.group > summary {
+    padding:11px 12px; font-weight:600; font-size:.92rem; cursor:pointer; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; color:#e6d2ad;
+  }
+  details.group > summary::-webkit-details-marker { display:none; }
+  details.group > summary::after { content:"+"; color:#a8bd9e; font-size:1.2rem; }
+  details.group[open] > summary::after { content:"–"; }
+  details.group .inner { padding:0 12px 12px; }
+  details.group .count { font-weight:400; color:#a8bd9e; font-size:.78rem; margin-left:8px; }
+  .group-actions { display:flex; gap:8px; margin-bottom:10px; }
+
+  #console {
+    background:#070d0a; border:1px solid #3b4c40; border-radius:8px; padding:10px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; color:#cbd5e1;
+    white-space:pre-wrap; word-break:break-word; max-height:300px; overflow-y:auto;
+  }
+  textarea {
+    width:100%; min-height:140px; background:#070d0a; color:#cbd5e1; border:1px solid #3b4c40;
+    border-radius:8px; padding:10px; font-family:ui-monospace,Menlo,monospace; font-size:.78rem;
+  }
+  .ark-footer {
+    margin:18px 2px 8px; padding:16px 12px; text-align:center;
+    border-top:1px solid #3b4c40; color:#9eae9e; font-size:.76rem;
+  }
+  .ark-footer .credit-name {
+    display:block; color:#e4bd79; font-size:.92rem; font-weight:800;
+    letter-spacing:.12em; text-transform:uppercase; margin:5px 0;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>ARK PANEL</h1>
-    <p>UNOFFICIAL ARK MOBILE SERVER TOOL · BY WZSA ALEMÁN</p>
-  </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>1. Conexión segura y perfiles</h2>
-      <div id="auth-login-box">
-        <div class="row">
-          <div><label>Usuario</label><input id="login-user" type="text" placeholder="admin" /></div>
-          <div><label>Contraseña</label><input id="login-pass" type="password" placeholder="changeme123" /></div>
-        </div>
-        <div class="row">
-          <button class="primary" id="btn-login" type="button">Iniciar sesión</button>
-          <button id="btn-toggle-register" type="button">Crear perfil</button>
-        </div>
-        <div id="register-box" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-          <div class="row">
-            <div><label>Nuevo usuario</label><input id="reg-user" type="text" placeholder="usuario" /></div>
-            <div><label>Nueva contraseña</label><input id="reg-pass" type="password" placeholder="contraseña" /></div>
-          </div>
-          <button class="primary" id="btn-register" type="button" style="margin-top:10px;width:100%;">Registrar perfil</button>
-        </div>
-        <div class="msg" id="auth-msg">Admin inicial: admin / changeme123</div>
+<h1>ARK Mobile · Nitrado Panel</h1>
+<div class="subtitle">SURVIVAL CONFIGURATION · Perfiles, rates y PerLevelStats</div>
+
+<!-- 1. Acceso y perfiles -->
+<div class="card">
+  <h2>1. Acceso y perfiles</h2>
+  <div id="auth-login">
+    <div class="grid">
+      <div class="field"><label for="loginUser">Usuario</label><input id="loginUser" type="text" placeholder="admin" /></div>
+      <div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" type="password" placeholder="changeme123" /></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-success" type="button" onclick="login()">Iniciar sesión</button>
+      <button class="btn-secondary" type="button" onclick="toggleReg()">Crear perfil</button>
+    </div>
+    <div id="regBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid #3b4c40;">
+      <div class="grid">
+        <div class="field"><label for="regUser">Nuevo usuario</label><input id="regUser" type="text" placeholder="staff1" /></div>
+        <div class="field"><label for="regPass">Nueva contraseña</label><input id="regPass" type="password" placeholder="1234" /></div>
       </div>
-
-      <div id="auth-session-box" class="hidden">
-        <div class="profile-item">
-          <div><strong id="session-label"></strong><span class="badge" id="session-role"></span></div>
-          <button class="danger small" id="btn-logout" type="button">Cerrar sesión</button>
-        </div>
-        <div id="backend-config-box">
-          <label>URL del backend (Vercel)</label>
-          <input id="backend-url" type="url" value="https://ark-panel-wzsa-ark-cc54.vercel.app" />
-          <label>Contraseña privada del panel (PANEL_PASSWORD)</label>
-          <input id="panel-password" type="password" placeholder="Tu PANEL_PASSWORD" />
-          <div class="row">
-            <button class="primary" id="btn-test" type="button">Probar conexión</button>
-            <button id="btn-status" type="button">Estado del servidor</button>
-          </div>
-          <div class="console" id="status-output">Listo.</div>
-        </div>
-        <details id="admin-panel" class="hidden">
-          <summary>Administrador · Perfiles <span class="badge" id="profiles-count">0</span></summary>
-          <div id="profiles-list"></div>
-        </details>
+      <div class="btn-row">
+        <button class="btn-success" type="button" onclick="registerProfile()">Guardar perfil</button>
       </div>
-    </section>
+    </div>
+    <div class="msg" id="authMsg">Admin inicial: admin / changeme123</div>
+  </div>
 
-    <section class="card">
-      <h2>2. Rates (casillas directas a Nitrado)</h2>
-      <p class="sub">Pon tus valores (ej. farmeo 10) y aplica directo.</p>
-      <div id="rates-container" class="row"></div>
-    </section>
+  <div id="auth-session" class="hidden">
+    <div class="profile-item">
+      <div><strong id="sessionName"></strong><span class="badge" id="sessionRole"></span></div>
+      <button class="btn-danger small" type="button" onclick="logout()">Cerrar sesión</button>
+    </div>
 
-    <section class="card">
-      <h2>3. PerLevelStats (desplegable)</h2>
-      <details>
-        <summary>Jugador (Player)</summary>
-        <div id="stats-player" class="row"></div>
-      </details>
-      <details>
-        <summary>Dinos domesticados (Tamed)</summary>
-        <div id="stats-tamed" class="row"></div>
-      </details>
-    </section>
-
-    <section class="card">
-      <h2>4. Vista previa y aplicar directo</h2>
-      <div class="flex-between">
-        <label style="margin:0;">GameUserSettings.ini</label>
-        <button class="small" id="btn-copy-gus" type="button">Copiar</button>
+    <details class="group" id="adminProfilesBox" style="margin-top:10px;">
+      <summary><span>Administrador · Perfiles creados<span class="count" id="profilesCount"></span></span></summary>
+      <div class="inner">
+        <div id="profilesList"></div>
       </div>
-      <textarea id="preview-gus" readonly></textarea>
-      <div class="flex-between">
-        <label style="margin:0;">Game.ini</label>
-        <button class="small" id="btn-copy-game" type="button">Copiar</button>
+    </details>
+  </div>
+</div>
+
+<!-- 2. Conexión a Nitrado (acordeón) -->
+<details class="group card" open>
+  <summary><span style="font-size:1rem;color:#e8c58b;">2. Conexión a Nitrado (ID y Token)</span></summary>
+  <div class="inner">
+    <div class="grid">
+      <div class="field">
+        <label for="serviceId">ID del servidor</label>
+        <input id="serviceId" type="text" inputmode="numeric" placeholder="Ej: 20131270" />
       </div>
-      <textarea id="preview-game" readonly></textarea>
-      <div class="row">
-        <button class="primary" id="btn-apply-direct" type="button">Aplicar directo en Nitrado</button>
-        <button class="danger" id="btn-apply-restart" type="button">Aplicar + Reiniciar servidor</button>
+      <div class="field">
+        <label for="apiToken">Token de Nitrado (Bearer)</label>
+        <input id="apiToken" type="password" placeholder="Pega tu token aquí" />
       </div>
-    </section>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" type="button" onclick="saveCreds()">Guardar en dispositivo</button>
+      <button class="btn-danger" type="button" onclick="clearCreds()">Borrar datos</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" onclick="loadSettings()">Cargar settings actuales</button>
+      <button id="btnApply" class="btn-success" type="button" onclick="saveSettings()">Guardar y aplicar</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-warn" type="button" onclick="restartServer()">Reiniciar servidor</button>
+    </div>
+    <div class="msg">* Si ves "Failed to fetch", revisa CORS/token o la consola de abajo.</div>
+  </div>
+</details>
 
-    <section class="card">
-      <h2>5. Respuesta de API / Consola</h2>
-      <div class="console" id="console-output">Panel listo.</div>
-      <div class="flex-between">
-        <button class="small" id="btn-clear-console" type="button">Limpiar consola</button>
-      </div>
-    </section>
-  </main>
+<!-- 3. Rates principales (acordeón) -->
+<details class="group card" open>
+  <summary><span style="font-size:1rem;color:#e8c58b;">3. Rates principales</span></summary>
+  <div class="inner">
+    <p class="hint">Solo se envían los campos con valor. Déjalos vacíos para no cambiarlos.</p>
+    <div class="grid" id="grid-main"></div>
+  </div>
+</details>
 
-  <script>
-    const mem = { users: null, session: null, backend: {} };
-    const K_USERS = "ark_users_v2", K_SES = "ark_ses_v2", K_BE = "ark_be_v2";
+<!-- 4. PerLevelStats (acordeones) -->
+<details class="group card">
+  <summary><span style="font-size:1rem;color:#e8c58b;">4. PerLevelStats</span></summary>
+  <div class="inner">
+    <p class="hint">Abre cada grupo y edita igual que los rates de arriba.</p>
+    <div id="groups"></div>
+  </div>
+</details>
 
-    function storageGet(k, fallback) {
-      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+<!-- 5. Ajustes extra (acordeón) -->
+<details class="group card">
+  <summary><span style="font-size:1rem;color:#e8c58b;">5. Ajustes extra</span></summary>
+  <div class="inner">
+    <div id="extras"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" type="button" onclick="addExtra()">+ Agregar ajuste</button>
+    </div>
+  </div>
+</details>
+
+<!-- 6. Vista previa (acordeón) -->
+<details class="group card">
+  <summary><span style="font-size:1rem;color:#e8c58b;">6. Vista previa (formato .ini)</span></summary>
+  <div class="inner">
+    <textarea id="preview" readonly placeholder="Pulsa 'Generar'"></textarea>
+    <div class="btn-row">
+      <button class="btn-secondary" type="button" onclick="generatePreview()">Generar</button>
+      <button class="btn-secondary" type="button" onclick="copyPreview()">Copiar</button>
+      <button class="btn-danger" type="button" onclick="clearAllFields()">Vaciar todos los campos</button>
+    </div>
+  </div>
+</details>
+
+<!-- 7. Consola -->
+<div class="card">
+  <h2>7. Respuesta de la API / Consola</h2>
+  <div id="console">Listo. Inicia sesión y pon tu ID y Token de Nitrado.</div>
+</div>
+
+<footer class="ark-footer">
+  <div>UNOFFICIAL ARK MOBILE SERVER TOOL</div>
+  <span class="credit-name">BY WZSA ALEMÁN</span>
+</footer>
+
+<script>
+  const K_USERS = "ark_panel_users_v3";
+  const K_SES = "ark_panel_ses_v3";
+  const mem = { users: null, ses: null };
+
+  function sGet(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+  function sSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  function sDel(k) { try { localStorage.removeItem(k); } catch {} }
+
+  function getUsers() {
+    if (!mem.users) {
+      mem.users = sGet(K_USERS, [{ username: "admin", password: "changeme123", role: "admin", active: true }]);
+      sSet(K_USERS, mem.users);
     }
-    function storageSet(k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-    }
-    function storageDel(k) {
-      try { localStorage.removeItem(k); } catch {}
-    }
+    return mem.users;
+  }
+  function saveUsers(u) { mem.users = u; sSet(K_USERS, u); }
+  function getSes() { return mem.ses ?? sGet(K_SES, null); }
+  function setSes(s) { mem.ses = s; sSet(K_SES, s); }
 
-    const RATES = [
-      { key: "XPMultiplier", es: "Experiencia", dir: "(número mayor, aumenta)", def: "40" },
-      { key: "TamingSpeedMultiplier", es: "Velocidad de tameo", dir: "(número mayor, aumenta)", def: "40" },
-      { key: "MatingIntervalMultiplier", es: "Intervalo de apareamiento", dir: "(número menor, acelera)", def: "0.2" },
-      { key: "EggHatchSpeedMultiplier", es: "Incubación de huevos", dir: "(número mayor, acelera)", def: "40" },
-      { key: "BabyMatureSpeedMultiplier", es: "Maduración de crías", dir: "(número mayor, acelera)", def: "40" },
-      { key: "BabyImprintingSpeedScale", es: "Velocidad de impronta", dir: "(número mayor, aumenta)", def: "" },
-      { key: "HarvestAmountMultiplier", es: "Cantidad recolectada / Farmeo", dir: "(número mayor, aumenta)", def: "10" },
-      { key: "HarvestHealthMultiplier", es: "Salud de recursos", dir: "(número mayor, duran más)", def: "" },
-      { key: "ResourcesRespawnPeriodMultiplier", es: "Reaparición de recursos", dir: "(número menor, acelera)", def: "" },
-      { key: "PlayerCharacterWaterDrainMultiplier", es: "Consumo de agua (jugador)", dir: "(número menor, baja gasto)", def: "" },
-      { key: "PlayerCharacterFoodDrainMultiplier", es: "Consumo de comida (jugador)", dir: "(número menor, baja gasto)", def: "" },
-      { key: "DinoCharacterFoodDrainMultiplier", es: "Consumo de comida (dinos)", dir: "(número menor, baja gasto)", def: "" },
-      { key: "CraftingSpeedMultiplier", es: "Velocidad de crafteo", dir: "(número mayor, acelera)", def: "" },
-      { key: "SupplyCrateLootQualityMultiplier", es: "Calidad de drops", dir: "(número mayor, mejora)", def: "" },
-      { key: "FishingLootQualityMultiplier", es: "Calidad de pesca", dir: "(número mayor, mejora)", def: "" },
-      { key: "DayTimeSpeedScale", es: "Velocidad de día", dir: "(número mayor, acelera)", def: "1" },
-      { key: "NightTimeSpeedScale", es: "Velocidad de noche", dir: "(número mayor, acelera)", def: "1" }
-    ];
-    const STATS = ["0·Salud","1·Estamina","2·Torpidez","3·Oxígeno","4·Comida","5·Agua","6·Temp","7·Peso","8·Melee","9·Velocidad","10·Fortaleza","11·Crafteo"];
+  function toggleReg() { document.getElementById("regBox").classList.toggle("hidden"); }
 
-    function getUsers() {
-      if (!mem.users) {
-        mem.users = storageGet(K_USERS, [{ username: "admin", password: "changeme123", role: "admin", active: true }]);
-        storageSet(K_USERS, mem.users);
-      }
-      return mem.users;
-    }
-    function saveUsers(u) { mem.users = u; storageSet(K_USERS, u); }
-    function getSession() { return mem.session ?? storageGet(K_SES, null); }
-    function setSession(s) { mem.session = s; storageSet(K_SES, s); }
-    function clearSession() { mem.session = null; storageDel(K_SES); }
+  function registerProfile() {
+    const u = document.getElementById("regUser").value.trim();
+    const p = document.getElementById("regPass").value;
+    const msg = document.getElementById("authMsg");
+    if (!u || !p) return msg.textContent = "Completa usuario y contraseña.";
+    const users = getUsers();
+    if (users.some(x => x.username.toLowerCase() === u.toLowerCase())) return msg.textContent = "Ese usuario ya existe.";
+    users.push({ username: u, password: p, role: "user", active: true });
+    saveUsers(users);
+    document.getElementById("regUser").value = "";
+    document.getElementById("regPass").value = "";
+    msg.textContent = `Perfil "${u}" creado. Ya puede iniciar sesión.`;
+    renderAdmin();
+  }
 
-    function logConsole(msg) {
-      const el = document.getElementById("console-output");
-      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      el.textContent = `[${t}] ${msg}\n` + el.textContent;
-    }
-
-    function buildUI() {
-      const rc = document.getElementById("rates-container");
-      rc.innerHTML = RATES.map(r => `
-        <div>
-          <label>${r.es} <span style="color:var(--muted);font-size:0.8rem;">(${r.key})</span></label>
-          <div class="hint">${r.dir}</div>
-          <input type="text" data-rate="${r.key}" value="${r.def}" placeholder="Sin cambio" />
-        </div>
-      `).join("");
-
-      const sp = document.getElementById("stats-player");
-      const st = document.getElementById("stats-tamed");
-      sp.innerHTML = STATS.map((s, i) => `<div><label>${s}</label><input type="text" data-stat-player="${i}" placeholder="Sin cambio" /></div>`).join("");
-      st.innerHTML = STATS.map((s, i) => `<div><label>${s}</label><input type="text" data-stat-tamed="${i}" placeholder="Sin cambio" /></div>`).join("");
-    }
-
-    function updatePreviews() {
-      const gus = ["[ServerSettings]"];
-      document.querySelectorAll("[data-rate]").forEach(i => { if (i.value.trim() !== "") gus.push(`${i.dataset.rate}=${i.value.trim()}`); });
-      document.getElementById("preview-gus").value = gus.join("\n");
-
-      const game = ["[/Script/ShooterGame.ShooterGameMode]"];
-      document.querySelectorAll("[data-stat-player]").forEach(i => { if (i.value.trim() !== "") game.push(`PerLevelStatsMultiplier_Player[${i.dataset.statPlayer}]=${i.value.trim()}`); });
-      document.querySelectorAll("[data-stat-tamed]").forEach(i => { if (i.value.trim() !== "") game.push(`PerLevelStatsMultiplier_DinoTamed[${i.dataset.statTamed}]=${i.value.trim()}`); });
-      document.getElementById("preview-game").value = game.join("\n");
-    }
-
-    function renderAdmin() {
-      const s = getSession();
-      const box = document.getElementById("admin-panel");
-      if (!s || s.role !== "admin") return box.classList.add("hidden");
-      box.classList.remove("hidden");
-      const users = getUsers();
-      document.getElementById("profiles-count").textContent = String(users.length);
-      const list = document.getElementById("profiles-list");
-      list.innerHTML = users.map(u => `
-        <div class="profile-item">
-          <div><strong>${u.username}</strong> <span class="badge">${u.role}</span> <span class="badge">${u.active ? "activo" : "bloqueado"}</span></div>
-          <div style="display:flex;gap:6px;">
-            <button class="small" data-toggle="${u.username}" type="button">${u.active ? "Bloquear" : "Activar"}</button>
-            ${u.username !== "admin" ? `<button class="danger small" data-del="${u.username}" type="button">Eliminar</button>` : ""}
-          </div>
-        </div>
-      `).join("");
-      list.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
-        saveUsers(getUsers().map(x => x.username === b.dataset.toggle ? { ...x, active: !x.active } : x));
-        renderAdmin();
-      });
-      list.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-        saveUsers(getUsers().filter(x => x.username !== b.dataset.del));
-        renderAdmin();
-      });
-    }
-
-    function renderAuth() {
-      const s = getSession();
-      document.getElementById("auth-login-box").classList.toggle("hidden", !!s);
-      document.getElementById("auth-session-box").classList.toggle("hidden", !s);
-      if (!s) return;
-      document.getElementById("session-label").textContent = `Usuario: ${s.username}`;
-      document.getElementById("session-role").textContent = s.role.toUpperCase();
-      const be = storageGet(K_BE, mem.backend);
-      if (be.url) document.getElementById("backend-url").value = be.url;
-      if (s.role === "admin" && be.password) document.getElementById("panel-password").value = be.password;
-      renderAdmin();
-    }
-
-    function creds() {
-      const be = storageGet(K_BE, mem.backend);
-      const url = document.getElementById("backend-url").value.trim().replace(/\/+$/, "") || be.url;
-      const pass = document.getElementById("panel-password").value.trim() || be.password || "";
-      if (getSession()?.role === "admin") { mem.backend = { url, password: pass }; storageSet(K_BE, mem.backend); }
-      if (!url) throw new Error("Falta URL de Vercel.");
-      return { url, pass };
-    }
-
-    async function applyDirect(restart) {
-      const { url, pass } = creds();
-      const gusEntries = {}, gameEntries = {};
-      document.querySelectorAll("[data-rate]").forEach(i => { if (i.value.trim() !== "") gusEntries[i.dataset.rate] = i.value.trim(); });
-      document.querySelectorAll("[data-stat-player]").forEach(i => { if (i.value.trim() !== "") gameEntries[`PerLevelStatsMultiplier_Player[${i.dataset.statPlayer}]`] = i.value.trim(); });
-      document.querySelectorAll("[data-stat-tamed]").forEach(i => { if (i.value.trim() !== "") gameEntries[`PerLevelStatsMultiplier_DinoTamed[${i.dataset.statTamed}]`] = i.value.trim(); });
-      logConsole(restart ? "Aplicando + reiniciando..." : "Aplicando directo en Nitrado...");
-      const res = await fetch(`${url}/api/nitrado`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Panel-Password": pass },
-        body: JSON.stringify({ action: "apply_direct", gusEntries, gameEntries, restart })
-      });
-      logConsole(await res.text());
-    }
-
-    document.getElementById("btn-toggle-register").onclick = () => document.getElementById("register-box").classList.toggle("hidden");
-    document.getElementById("btn-register").onclick = () => {
-      const u = document.getElementById("reg-user").value.trim(), p = document.getElementById("reg-pass").value, msg = document.getElementById("auth-msg");
-      if (!u || !p) return msg.textContent = "Completa usuario y contraseña.";
-      const users = getUsers();
-      if (users.some(x => x.username.toLowerCase() === u.toLowerCase())) return msg.textContent = "Ese usuario ya existe.";
-      users.push({ username: u, password: p, role: "user", active: true });
-      saveUsers(users);
-      document.getElementById("reg-user").value = ""; document.getElementById("reg-pass").value = "";
-      msg.textContent = `Perfil "${u}" creado. Ya puedes iniciar sesión.`;
-      renderAdmin();
-    };
-    document.getElementById("btn-login").onclick = () => {
-      const u = document.getElementById("login-user").value.trim(), p = document.getElementById("login-pass").value, msg = document.getElementById("auth-msg");
-      const found = getUsers().find(x => x.username === u && x.password === p);
-      if (!found) return msg.textContent = "Usuario o contraseña incorrectos.";
-      if (!found.active) return msg.textContent = "Perfil bloqueado por el administrador.";
-      setSession({ username: found.username, role: found.role });
-      renderAuth();
-    };
-    document.getElementById("btn-logout").onclick = () => { clearSession(); renderAuth(); };
-    document.getElementById("btn-test").onclick = async () => {
-      const out = document.getElementById("status-output"); out.textContent = "Probando...";
-      try { const { url, pass } = creds(); const r = await fetch(`${url}/api/nitrado?action=status`, { headers: { "X-Panel-Password": pass } }); out.textContent = await r.text(); }
-      catch (e) { out.textContent = e.message; }
-    };
-    document.getElementById("btn-status").onclick = () => document.getElementById("btn-test").click();
-    document.getElementById("btn-apply-direct").onclick = () => applyDirect(false).catch(e => logConsole(e.message));
-    document.getElementById("btn-apply-restart").onclick = () => applyDirect(true).catch(e => logConsole(e.message));
-    document.getElementById("btn-copy-gus").onclick = async () => { await navigator.clipboard.writeText(document.getElementById("preview-gus").value); logConsole("GameUserSettings.ini copiado."); };
-    document.getElementById("btn-copy-game").onclick = async () => { await navigator.clipboard.writeText(document.getElementById("preview-game").value); logConsole("Game.ini copiado."); };
-    document.getElementById("btn-clear-console").onclick = () => { document.getElementById("console-output").textContent = ""; };
-
-    buildUI();
-    document.addEventListener("input", updatePreviews);
-    updatePreviews();
+  function login() {
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value;
+    const msg = document.getElementById("authMsg");
+    const found = getUsers().find(x => x.username === u && x.password === p);
+    if (!found) return msg.textContent = "Usuario o contraseña incorrectos.";
+    if (!found.active) return msg.textContent = "Perfil bloqueado por el administrador.";
+    setSes({ username: found.username, role: found.role });
     renderAuth();
-  </script>
-</body>
-</html>
+  }
+
+  function logout() { mem.ses = null; sDel(K_SES); renderAuth(); }
+
+  function renderAdmin() {
+    const s = getSes();
+    const box = document.getElementById("adminProfilesBox");
+    if (!s || s.role !== "admin") return box.classList.add("hidden");
+    box.classList.remove("hidden");
+    const users = getUsers();
+    document.getElementById("profilesCount").textContent = `· ${users.length}`;
+    const list = document.getElementById("profilesList");
+    list.innerHTML = users.map(u => `
+      <div class="profile-item">
+        <div><strong>${u.username}</strong> <span class="badge">${u.role}</span> <span class="badge">${u.active ? "activo" : "bloqueado"}</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="small" type="button" onclick="toggleUser('${u.username}')">${u.active ? "Bloquear" : "Activar"}</button>
+          ${u.username !== "admin" ? `<button class="btn-danger small" type="button" onclick="delUser('${u.username}')">Eliminar</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function toggleUser(name) {
+    saveUsers(getUsers().map(x => x.username === name ? { ...x, active: !x.active } : x));
+    renderAdmin();
+  }
+  function delUser(name) {
+    saveUsers(getUsers().filter(x => x.username !== name));
+    renderAdmin();
+  }
+
+  function renderAuth() {
+    const s = getSes();
+    document.getElementById("auth-login").classList.toggle("hidden", !!s);
+    document.getElementById("auth-session").classList.toggle("hidden", !s);
+    if (!s) return;
+    document.getElementById("sessionName").textContent = `Usuario: ${s.username}`;
+    document.getElementById("sessionRole").textContent = s.role.toUpperCase();
+    renderAdmin();
+  }
+
+  const MAIN_FIELDS = [
+    { key:"HarvestAmountMultiplier", label:"Farmeo (HarvestAmountMultiplier)" },
+    { key:"XPMultiplier", label:"Experiencia (XPMultiplier)" },
+    { key:"TamingSpeedMultiplier", label:"Taming (TamingSpeedMultiplier)" },
+    { key:"ResourcesRespawnPeriodMultiplier", label:"Respawn recursos (menor = más rápido)" },
+    { key:"CraftingSpeedMultiplier", label:"Velocidad de crafteo" },
+    { key:"FishingLootQualityMultiplier", label:"Calidad de loot / pesca" },
+    { key:"SupplyCrateLootQualityMultiplier", label:"Calidad de drops (SupplyCrate)" },
+    { key:"MatingIntervalMultiplier", label:"Intervalo de apareamiento (menor = más rápido)" },
+    { key:"MatingSpeedMultiplier", label:"Velocidad de apareamiento" },
+    { key:"LayEggIntervalMultiplier", label:"Intervalo de puesta de huevos (menor = más rápido)" },
+    { key:"EggHatchSpeedMultiplier", label:"Velocidad de eclosión" },
+    { key:"BabyMatureSpeedMultiplier", label:"Maduración de crías" },
+    { key:"BabyImprintingSpeedScale", label:"Velocidad de impronta (Imprint)" },
+    { key:"BabyCuddleIntervalMultiplier", label:"Intervalo de mimos (menor = más rápido)" },
+    { key:"BabyFoodConsumptionSpeedMultiplier", label:"Consumo de comida de crías" },
+    { key:"DinoCharacterFoodDrainMultiplier", label:"Consumo de comida de dinos" },
+    { key:"DayTimeSpeedScale", label:"Velocidad del día" },
+    { key:"NightTimeSpeedScale", label:"Velocidad de la noche" },
+    { key:"PerPlatformMaxStructuresMultiplier", label:"Límite de estructuras en plataforma" },
+    { key:"OverrideStructurePlatformPrevention", label:"Permitir estructuras en plataforma", type:"bool" },
+    { key:"MaxNumberOfPlayersInTribe", label:"Máx. jugadores por tribu", step:"1" }
+  ];
+
+  const STAT_NAMES = [
+    "Vida (Health)","Estamina (Stamina)","Torpor (Torpidity)","Oxígeno (Oxygen)",
+    "Comida (Food)","Agua (Water)","Temperatura","Peso (Weight)",
+    "Daño (Melee)","Velocidad (Speed)","Fortaleza (Fortitude)","Crafteo (Crafting)"
+  ];
+
+  const STAT_GROUPS = [
+    { prefix:"PerLevelStatsMultiplier_Player", title:"Jugador · puntos por nivel", open:true },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed", title:"Dino tameado · puntos por nivel" },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed_Add", title:"Dino tameado · bonus de tameo (Add)" },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed_Affinity", title:"Dino tameado · afinidad (Affinity)" },
+    { prefix:"PerLevelStatsMultiplier_DinoWild", title:"Dino salvaje · puntos por nivel" }
+  ];
+
+  function makeField(key, label, opts = {}) {
+    const div = document.createElement("div");
+    div.className = "field";
+    const lab = document.createElement("label");
+    lab.htmlFor = key; lab.textContent = label;
+    let input;
+    if (opts.type === "bool") {
+      input = document.createElement("select");
+      ["", "true", "false"].forEach(v => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v === "" ? "Sin cambio" : v;
+        input.appendChild(o);
+      });
+    } else {
+      input = document.createElement("input");
+      input.type = "number"; input.step = opts.step || "any";
+      input.placeholder = "Sin cambio"; input.inputMode = "decimal";
+    }
+    input.id = key; input.dataset.key = key;
+    div.append(lab, input);
+    return div;
+  }
+
+  const gridMain = document.getElementById("grid-main");
+  MAIN_FIELDS.forEach(f => gridMain.appendChild(makeField(f.key, f.label, f)));
+
+  const groupsEl = document.getElementById("groups");
+  STAT_GROUPS.forEach(g => {
+    const details = document.createElement("details");
+    details.className = "group";
+    if (g.open) details.open = true;
+    const summary = document.createElement("summary");
+    summary.innerHTML = `<span>${g.title}<span class="count" data-count="${g.prefix}"></span></span>`;
+    const inner = document.createElement("div");
+    inner.className = "inner";
+    const actions = document.createElement("div");
+    actions.className = "group-actions";
+    const fill = document.createElement("button");
+    fill.className = "btn-secondary"; fill.type = "button"; fill.textContent = "Mismo valor a todos";
+    fill.onclick = () => {
+      const v = prompt("Valor para los 12 stats de este grupo:");
+      if (v === null || v.trim() === "") return;
+      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = v.trim());
+      updateCounts();
+    };
+    const clear = document.createElement("button");
+    clear.className = "btn-secondary"; clear.type = "button"; clear.textContent = "Vaciar grupo";
+    clear.onclick = () => {
+      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = "");
+      updateCounts();
+    };
+    actions.append(fill, clear);
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    STAT_NAMES.forEach((name, idx) => {
+      const key = `${g.prefix}[${idx}]`;
+      const field = makeField(key, `${idx} · ${name}`);
+      field.querySelector("input").dataset.group = g.prefix;
+      grid.appendChild(field);
+    });
+    inner.append(actions, grid);
+    details.append(summary, inner);
+    groupsEl.appendChild(details);
+  });
+
+  document.addEventListener("input", updateCounts);
+  function updateCounts() {
+    STAT_GROUPS.forEach(g => {
+      const n = [...document.querySelectorAll(`[data-group="${g.prefix}"]`)].filter(i => i.value.trim() !== "").length;
+      const el = document.querySelector(`[data-count="${g.prefix}"]`);
+      if (el) el.textContent = n ? `· ${n} con valor` : "";
+    });
+  }
+
+  function addExtra(k = "", v = "", cat = "config", auto =

@@ -16,44 +16,27 @@
     background:linear-gradient(145deg,#080d0c 0%,#101a16 55%,#090e0d 100%);
     color:var(--text); line-height:1.4;
   }
+  .topbar {
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    margin-bottom:8px;
+  }
+  .top-by {
+    color:#e4bd79; font-size:.82rem; font-weight:800;
+    letter-spacing:.12em; text-transform:lowercase;
+  }
   .help-btn {
-    position:fixed; top:12px; right:12px; z-index:50;
     display:inline-flex; align-items:center; gap:6px;
-    padding:7px 11px; border-radius:999px;
+    padding:6px 11px; border-radius:999px;
     background:#192921; border:1px solid #c18a3b; color:#f1d6a4;
     font-size:.78rem; font-weight:700; cursor:pointer;
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
   }
   .help-btn .q {
     display:inline-flex; align-items:center; justify-content:center;
     width:18px; height:18px; border-radius:50%;
     background:#c18a3b; color:#111; font-weight:900; font-size:.78rem;
   }
-  .modal-backdrop {
-    position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.72);
-    display:flex; align-items:center; justify-content:center; padding:14px;
-  }
-  .modal-backdrop.hidden { display:none; }
-  .modal-card {
-    width:100%; max-width:520px; max-height:85vh; overflow:auto;
-    background:#132019; border:1px solid #c18a3b; border-radius:14px; padding:16px;
-    box-shadow:0 16px 40px rgba(0,0,0,.6);
-  }
-  .modal-head {
-    display:flex; justify-content:space-between; align-items:center; gap:10px;
-    border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:10px;
-  }
-  .modal-head h3 { margin:0; color:#f1d6a4; font-size:1.05rem; }
-  .modal-list { margin:0; padding-left:18px; color:var(--text); font-size:.88rem; }
-  .modal-list li { margin-bottom:8px; }
-  .modal-note { font-size:.78rem; color:#e0b866; margin-top:10px; }
-
-  .top-by {
-    text-align:center; color:#e4bd79; font-size:.78rem; font-weight:800;
-    letter-spacing:.14em; text-transform:lowercase; margin-bottom:4px; padding-top:24px;
-  }
   h1 {
-    color:#f1d6a4; font-size:1.4rem; letter-spacing:.05em; text-transform:uppercase;
+    color:#f1d6a4; font-size:1.38rem; letter-spacing:.05em; text-transform:uppercase;
     margin:0 0 4px; text-align:center;
   }
   .subtitle { text-align:center; color:var(--muted); font-size:.82rem; margin-bottom:14px; }
@@ -75,19 +58,19 @@
   }
   textarea { min-height:130px; font-family:ui-monospace,Menlo,monospace; font-size:.78rem; }
   .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  button.action-btn {
+  button {
     flex:1; min-width:120px; padding:10px 12px; border:1px solid rgba(239,199,130,.24);
     border-radius:8px; font-weight:600; font-size:.88rem; cursor:pointer; color:#fff;
     background:linear-gradient(180deg,#b98743,#8b602d);
   }
-  .btn-success { background:linear-gradient(180deg,#568b5d,#376b49) !important; }
-  .btn-danger { background:linear-gradient(180deg,#a95649,#79372f) !important; }
-  .btn-secondary { background:linear-gradient(180deg,#46564a,#303d34) !important; }
-  .btn-warn { background:linear-gradient(180deg,#dfb45e,#b17d35) !important; color:#17130b !important; }
-  .small { padding:6px 10px !important; font-size:.78rem !important; min-width:0 !important; flex:0 0 auto !important; }
+  .btn-success { background:linear-gradient(180deg,#568b5d,#376b49); }
+  .btn-danger { background:linear-gradient(180deg,#a95649,#79372f); }
+  .btn-secondary { background:linear-gradient(180deg,#46564a,#303d34); }
+  .btn-warn { background:linear-gradient(180deg,#dfb45e,#b17d35); color:#17130b; }
+  .small { padding:6px 10px; font-size:.78rem; min-width:0; flex:0 0 auto; }
   .hint { font-size:.78rem; color:var(--muted); margin:0 0 10px; }
   .msg { font-size:.82rem; color:#e0b866; margin-top:8px; }
-  .hidden { display:none; }
+  .hidden { display:none !important; }
   .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.72rem; background:#233829; color:#f1d6a4; margin-left:6px; }
   .profile-item {
     display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
@@ -102,36 +85,42 @@
     font-family:ui-monospace,Menlo,monospace; font-size:.78rem; color:#cbd5e1;
     white-space:pre-wrap; word-break:break-word; max-height:280px; overflow-y:auto;
   }
+  .modal-backdrop {
+    position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.75);
+    display:flex; align-items:center; justify-content:center; padding:14px;
+  }
+  .modal-card {
+    width:100%; max-width:520px; max-height:85vh; overflow:auto;
+    background:#132019; border:1px solid #c18a3b; border-radius:14px; padding:16px;
+  }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:10px; }
+  .modal-head h3 { margin:0; color:#f1d6a4; font-size:1.05rem; }
 </style>
 </head>
 <body>
 
-<button class="help-btn" type="button" onclick="openHelp()" aria-label="Cómo funciona">
-  <span class="q">?</span>
-  <span>cómo funciona</span>
-</button>
-
-<div class="modal-backdrop hidden" id="helpModal" onclick="if(event.target===this)closeHelp()">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>¿Cómo funciona este panel?</h3>
-      <button class="action-btn btn-secondary small" type="button" onclick="closeHelp()">Cerrar</button>
-    </div>
-    <ol class="modal-list">
-      <li><strong>Perfiles y admin:</strong> inicia sesión con <code>admin</code> / <code>changeme123</code> o crea perfiles. El admin puede activar, bloquear o eliminar usuarios.</li>
-      <li><strong>Conexión Nitrado:</strong> pega el <strong>ID del servidor</strong> y el <strong>Token Bearer</strong>. Usa <em>Guardar en dispositivo</em> para no volver a escribirlos.</li>
-      <li><strong>Rates principales:</strong> llena solo las casillas que quieras cambiar (por ejemplo, farmeo o tameo). Déjalas vacías para no tocarlas.</li>
-      <li><strong>PerLevelStats:</strong> abre cada acordeón para editar stats de jugador o dinos.</li>
-      <li><strong>Guardar y aplicar:</strong> envía los valores a Nitrado y luego pulsa <em>Reiniciar servidor</em> para que apliquen.</li>
-      <li><strong>Vista previa y consola:</strong> genera/copia el formato <code>.ini</code> y revisa respuestas o errores de la API.</li>
-    </ol>
-    <div class="modal-note">Nota: los perfiles creados se guardan en el almacenamiento local de este navegador.</div>
-  </div>
+<div class="topbar">
+  <div class="top-by">by: wzsa aleman</div>
+  <button class="help-btn" type="button" id="btnHelpOpen"><span class="q">?</span><span>cómo funciona</span></button>
 </div>
 
-<div class="top-by">by: wzsa aleman</div>
 <h1>ARK Mobile · Nitrado Panel</h1>
 <div class="subtitle">Perfiles, rates y PerLevelStats</div>
+
+<div class="modal-backdrop hidden" id="helpModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>¿Cómo funciona?</h3>
+      <button class="btn-secondary small" type="button" id="btnHelpClose">Cerrar</button>
+    </div>
+    <ol style="margin:0;padding-left:18px;font-size:.88rem;">
+      <li>Inicia sesión con <b>admin</b> / <b>changeme123</b> o crea un perfil.</li>
+      <li>Pon tu <b>ID del servidor</b> y <b>Token de Nitrado</b> en la sección 2.</li>
+      <li>Rellena los rates (sección 3) y/o PerLevelStats (sección 4).</li>
+      <li>Pulsa <b>Guardar y aplicar</b> y luego <b>Reiniciar servidor</b>.</li>
+    </ol>
+  </div>
+</div>
 
 <!-- 1. Acceso y perfiles -->
 <div class="card">
@@ -142,8 +131,8 @@
       <div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" type="password" placeholder="changeme123" /></div>
     </div>
     <div class="btn-row">
-      <button class="action-btn btn-success" type="button" onclick="login()">Iniciar sesión</button>
-      <button class="action-btn btn-secondary" type="button" onclick="toggleReg()">Crear perfil</button>
+      <button class="btn-success" type="button" id="btnLogin">Iniciar sesión</button>
+      <button class="btn-secondary" type="button" id="btnToggleReg">Crear perfil</button>
     </div>
     <div id="regBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
       <div class="grid">
@@ -151,7 +140,7 @@
         <div class="field"><label for="regPass">Nueva contraseña</label><input id="regPass" type="password" placeholder="1234" /></div>
       </div>
       <div class="btn-row">
-        <button class="action-btn btn-success" type="button" onclick="registerProfile()">Guardar perfil</button>
+        <button class="btn-success" type="button" id="btnRegister">Guardar perfil</button>
       </div>
     </div>
     <div class="msg" id="authMsg">Admin inicial: admin / changeme123</div>
@@ -160,7 +149,7 @@
   <div id="auth-session" class="hidden">
     <div class="profile-item">
       <div><strong id="sessionName"></strong><span class="badge" id="sessionRole"></span></div>
-      <button class="action-btn btn-danger small" type="button" onclick="logout()">Cerrar sesión</button>
+      <button class="btn-danger small" type="button" id="btnLogout">Cerrar sesión</button>
     </div>
     <details class="group" id="adminProfilesBox" style="margin-top:10px;" open>
       <summary>Administrador · Perfiles creados <span class="badge" id="profilesCount">0</span></summary>
@@ -177,15 +166,15 @@
     <div class="field"><label for="apiToken">Token de Nitrado (Bearer)</label><input id="apiToken" type="password" placeholder="Pega tu token aquí" /></div>
   </div>
   <div class="btn-row">
-    <button class="action-btn btn-secondary" type="button" onclick="saveCreds()">Guardar en dispositivo</button>
-    <button class="action-btn btn-danger" type="button" onclick="clearCreds()">Borrar datos</button>
+    <button class="btn-secondary" type="button" id="btnSaveCreds">Guardar en dispositivo</button>
+    <button class="btn-danger" type="button" id="btnClearCreds">Borrar datos</button>
   </div>
   <div class="btn-row">
-    <button class="action-btn" type="button" onclick="loadSettings()">Cargar settings actuales</button>
-    <button id="btnApply" class="action-btn btn-success" type="button" onclick="saveSettings()">Guardar y aplicar</button>
+    <button type="button" id="btnLoadSettings">Cargar settings actuales</button>
+    <button id="btnApply" class="btn-success" type="button">Guardar y aplicar</button>
   </div>
   <div class="btn-row">
-    <button class="action-btn btn-warn" type="button" onclick="restartServer()">Reiniciar servidor</button>
+    <button class="btn-warn" type="button" id="btnRestart">Reiniciar servidor</button>
   </div>
 </div>
 
@@ -208,7 +197,7 @@
   <h2>5. Ajustes extra</h2>
   <div id="extras"></div>
   <div class="btn-row">
-    <button class="action-btn btn-secondary" type="button" onclick="addExtra()">+ Agregar ajuste</button>
+    <button class="btn-secondary" type="button" id="btnAddExtra">+ Agregar ajuste</button>
   </div>
 </div>
 
@@ -217,9 +206,9 @@
   <h2>6. Vista previa (formato .ini)</h2>
   <textarea id="preview" readonly placeholder="Pulsa 'Generar'"></textarea>
   <div class="btn-row">
-    <button class="action-btn btn-secondary" type="button" onclick="generatePreview()">Generar</button>
-    <button class="action-btn btn-secondary" type="button" onclick="copyPreview()">Copiar</button>
-    <button class="action-btn btn-danger" type="button" onclick="clearAllFields()">Vaciar todos los campos</button>
+    <button class="btn-secondary" type="button" id="btnPreview">Generar</button>
+    <button class="btn-secondary" type="button" id="btnCopy">Copiar</button>
+    <button class="btn-danger" type="button" id="btnClearAll">Vaciar todos los campos</button>
   </div>
 </div>
 
@@ -230,73 +219,89 @@
 </div>
 
 <script>
-  function openHelp(){ document.getElementById("helpModal").classList.remove("hidden"); }
-  function closeHelp(){ document.getElementById("helpModal").classList.add("hidden"); }
+(function(){
+  var K_USERS = "ark_panel_users_v3", K_SES = "ark_panel_ses_v3";
+  var mem = { users: null, ses: null };
+  var keyCat = {};
 
-  const K_USERS = "ark_panel_users_v3", K_SES = "ark_panel_ses_v3";
-  const mem = { users: null, ses: null };
-  function sGet(k, fb){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):fb; }catch{ return fb; } }
-  function sSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
-  function sDel(k){ try{ localStorage.removeItem(k); }catch{} }
+  function sGet(k, fb){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
+  function sSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function sDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
   function getUsers(){
-    if(!mem.users){ mem.users = sGet(K_USERS, [{ username:"admin", password:"changeme123", role:"admin", active:true }]); sSet(K_USERS, mem.users); }
+    if(!mem.users){
+      mem.users = sGet(K_USERS, [{ username:"admin", password:"changeme123", role:"admin", active:true }]);
+      sSet(K_USERS, mem.users);
+    }
     return mem.users;
   }
   function saveUsers(u){ mem.users = u; sSet(K_USERS, u); }
-  function getSes(){ return mem.ses ?? sGet(K_SES, null); }
+  function getSes(){ return mem.ses !== null ? mem.ses : sGet(K_SES, null); }
   function setSes(s){ mem.ses = s; sSet(K_SES, s); }
 
-  function toggleReg(){ document.getElementById("regBox").classList.toggle("hidden"); }
-  function registerProfile(){
-    const u = document.getElementById("regUser").value.trim(), p = document.getElementById("regPass").value, msg = document.getElementById("authMsg");
-    if(!u || !p) return msg.textContent = "Completa usuario y contraseña.";
-    const users = getUsers();
-    if(users.some(x => x.username.toLowerCase() === u.toLowerCase())) return msg.textContent = "Ese usuario ya existe.";
-    users.push({ username:u, password:p, role:"user", active:true });
-    saveUsers(users);
-    document.getElementById("regUser").value = ""; document.getElementById("regPass").value = "";
-    msg.textContent = `Perfil "${u}" creado.`;
-    renderAdmin();
+  function log(msg, append){
+    var el = document.getElementById("console");
+    var t = typeof msg === "string" ? msg : JSON.stringify(msg, null, 2);
+    el.textContent = append ? (el.textContent + "\n" + t) : t;
+    el.scrollTop = el.scrollHeight;
   }
-  function login(){
-    const u = document.getElementById("loginUser").value.trim(), p = document.getElementById("loginPass").value, msg = document.getElementById("authMsg");
-    const found = getUsers().find(x => x.username === u && x.password === p);
-    if(!found) return msg.textContent = "Usuario o contraseña incorrectos.";
-    if(!found.active) return msg.textContent = "Perfil bloqueado.";
-    setSes({ username:found.username, role:found.role });
-    renderAuth();
-  }
-  function logout(){ mem.ses = null; sDel(K_SES); renderAuth(); }
+
   function renderAdmin(){
-    const s = getSes(), box = document.getElementById("adminProfilesBox");
-    if(!s || s.role !== "admin") return box.classList.add("hidden");
+    var s = getSes(), box = document.getElementById("adminProfilesBox");
+    if(!s || s.role !== "admin"){ box.classList.add("hidden"); return; }
     box.classList.remove("hidden");
-    const users = getUsers();
+    var users = getUsers();
     document.getElementById("profilesCount").textContent = String(users.length);
-    document.getElementById("profilesList").innerHTML = users.map(u => `
-      <div class="profile-item">
-        <div><strong>${u.username}</strong> <span class="badge">${u.role}</span> <span class="badge">${u.active?"activo":"bloqueado"}</span></div>
-        <div style="display:flex;gap:6px;">
-          <button class="action-btn small" type="button" onclick="toggleUser('${u.username}')">${u.active?"Bloquear":"Activar"}</button>
-          ${u.username!=="admin"?`<button class="action-btn btn-danger small" type="button" onclick="delUser('${u.username}')">Eliminar</button>`:""}
-        </div>
-      </div>
-    `).join("");
+    var list = document.getElementById("profilesList");
+    list.innerHTML = "";
+    for(var i = 0; i < users.length; i++){
+      var u = users[i];
+      var row = document.createElement("div");
+      row.className = "profile-item";
+      row.innerHTML = '<div><strong>' + u.username + '</strong> <span class="badge">' + u.role + '</span> <span class="badge">' + (u.active ? "activo" : "bloqueado") + '</span></div>';
+      var btns = document.createElement("div");
+      btns.style.display = "flex";
+      btns.style.gap = "6px";
+      var bTog = document.createElement("button");
+      bTog.className = "small";
+      bTog.type = "button";
+      bTog.textContent = u.active ? "Bloquear" : "Activar";
+      (function(name){
+        bTog.onclick = function(){
+          var arr = getUsers().map(function(x){ return x.username === name ? { username:x.username, password:x.password, role:x.role, active:!x.active } : x; });
+          saveUsers(arr); renderAdmin();
+        };
+      })(u.username);
+      btns.appendChild(bTog);
+      if(u.username !== "admin"){
+        var bDel = document.createElement("button");
+        bDel.className = "btn-danger small";
+        bDel.type = "button";
+        bDel.textContent = "Eliminar";
+        (function(name){
+          bDel.onclick = function(){
+            saveUsers(getUsers().filter(function(x){ return x.username !== name; }));
+            renderAdmin();
+          };
+        })(u.username);
+        btns.appendChild(bDel);
+      }
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
   }
-  function toggleUser(name){ saveUsers(getUsers().map(x => x.username===name ? {...x, active:!x.active} : x)); renderAdmin(); }
-  function delUser(name){ saveUsers(getUsers().filter(x => x.username!==name)); renderAdmin(); }
+
   function renderAuth(){
-    const s = getSes();
+    var s = getSes();
     document.getElementById("auth-login").classList.toggle("hidden", !!s);
     document.getElementById("auth-session").classList.toggle("hidden", !s);
     if(!s) return;
-    document.getElementById("sessionName").textContent = `Usuario: ${s.username}`;
+    document.getElementById("sessionName").textContent = "Usuario: " + s.username;
     document.getElementById("sessionRole").textContent = s.role.toUpperCase();
     renderAdmin();
   }
 
-  const MAIN_FIELDS = [
+  var MAIN_FIELDS = [
     { key:"HarvestAmountMultiplier", label:"Farmeo (HarvestAmountMultiplier)" },
     { key:"XPMultiplier", label:"Experiencia (XPMultiplier)" },
     { key:"TamingSpeedMultiplier", label:"Taming (TamingSpeedMultiplier)" },
@@ -319,8 +324,8 @@
     { key:"OverrideStructurePlatformPrevention", label:"Permitir estructuras en plataforma", type:"bool" },
     { key:"MaxNumberOfPlayersInTribe", label:"Máx. jugadores por tribu", step:"1" }
   ];
-  const STAT_NAMES = ["Vida (Health)","Estamina (Stamina)","Torpor (Torpidity)","Oxígeno (Oxygen)","Comida (Food)","Agua (Water)","Temperatura","Peso (Weight)","Daño (Melee)","Velocidad (Speed)","Fortaleza (Fortitude)","Crafteo (Crafting)"];
-  const STAT_GROUPS = [
+  var STAT_NAMES = ["Vida (Health)","Estamina (Stamina)","Torpor (Torpidity)","Oxígeno (Oxygen)","Comida (Food)","Agua (Water)","Temperatura","Peso (Weight)","Daño (Melee)","Velocidad (Speed)","Fortaleza (Fortitude)","Crafteo (Crafting)"];
+  var STAT_GROUPS = [
     { prefix:"PerLevelStatsMultiplier_Player", title:"Jugador · puntos por nivel", open:true },
     { prefix:"PerLevelStatsMultiplier_DinoTamed", title:"Dino tameado · puntos por nivel" },
     { prefix:"PerLevelStatsMultiplier_DinoTamed_Add", title:"Dino tameado · bonus de tameo (Add)" },
@@ -328,40 +333,69 @@
     { prefix:"PerLevelStatsMultiplier_DinoWild", title:"Dino salvaje · puntos por nivel" }
   ];
 
-  function makeField(key, label, opts={}){
-    const div = document.createElement("div"); div.className = "field";
-    const lab = document.createElement("label"); lab.htmlFor = key; lab.textContent = label;
-    let input;
-    if(opts.type==="bool"){
+  function makeField(key, label, opts){
+    opts = opts || {};
+    var div = document.createElement("div"); div.className = "field";
+    var lab = document.createElement("label"); lab.htmlFor = key; lab.textContent = label;
+    var input;
+    if(opts.type === "bool"){
       input = document.createElement("select");
-      ["","true","false"].forEach(v => { const o=document.createElement("option"); o.value=v; o.textContent=v===""?"Sin cambio":v; input.appendChild(o); });
+      ["","true","false"].forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v === "" ? "Sin cambio" : v; input.appendChild(o); });
     } else {
-      input = document.createElement("input"); input.type="number"; input.step=opts.step||"any"; input.placeholder="Sin cambio"; input.inputMode="decimal";
+      input = document.createElement("input"); input.type = "number"; input.step = opts.step || "any"; input.placeholder = "Sin cambio"; input.inputMode = "decimal";
     }
-    input.id=key; input.dataset.key=key;
-    div.append(lab, input); return div;
+    input.id = key; input.setAttribute("data-key", key);
+    div.appendChild(lab); div.appendChild(input); return div;
   }
 
-  const gridMain = document.getElementById("grid-main");
-  MAIN_FIELDS.forEach(f => gridMain.appendChild(makeField(f.key, f.label, f)));
-
-  const groupsEl = document.getElementById("groups");
-  STAT_GROUPS.forEach(g => {
-    const details = document.createElement("details"); details.className="group"; if(g.open) details.open=true;
-    const summary = document.createElement("summary"); summary.innerHTML = `${g.title} <span class="badge" data-count="${g.prefix}"></span>`;
-    const body = document.createElement("div"); body.className="group-body";
-    const actions = document.createElement("div"); actions.className="group-actions";
-    const fill = document.createElement("button"); fill.className="action-btn btn-secondary"; fill.type="button"; fill.textContent="Mismo valor a todos";
-    fill.onclick = () => { const v=prompt("Valor:"); if(v===null||!v.trim()) return; document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i=>i.value=v.trim()); updateCounts(); };
-    const clear = document.createElement("button"); clear.className="action-btn btn-secondary"; clear.type="button"; clear.textContent="Vaciar grupo";
-    clear.onclick = () => { document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i=>i.value=""); updateCounts(); };
-    actions.append(fill, clear);
-    const grid = document.createElement("div"); grid.className="grid";
-    STAT_NAMES.forEach((name, idx) => { const key=`${g.prefix}[${idx}]`; const field=makeField(key, `${idx} · ${name}`); field.querySelector("input").dataset.group=g.prefix; grid.appendChild(field); });
-    body.append(actions, grid); details.append(summary, body); groupsEl.appendChild(details);
-  });
-
-  document.addEventListener("input", updateCounts);
   function updateCounts(){
-    STAT_GROUPS.forEach(g => {
-      const n=[...docum
+    STAT_GROUPS.forEach(function(g){
+      var list = document.querySelectorAll('[data-group="' + g.prefix + '"]');
+      var n = 0;
+      for(var i = 0; i < list.length; i++){ if(list[i].value.trim() !== "") n++; }
+      var el = document.querySelector('[data-count="' + g.prefix + '"]');
+      if(el) el.textContent = n ? (n + " con valor") : "0";
+    });
+  }
+
+  function buildFields(){
+    var gridMain = document.getElementById("grid-main");
+    gridMain.innerHTML = "";
+    MAIN_FIELDS.forEach(function(f){ gridMain.appendChild(makeField(f.key, f.label, f)); });
+
+    var groupsEl = document.getElementById("groups");
+    groupsEl.innerHTML = "";
+    STAT_GROUPS.forEach(function(g){
+      var details = document.createElement("details"); details.className = "group"; if(g.open) details.open = true;
+      var summary = document.createElement("summary"); summary.innerHTML = g.title + ' <span class="badge" data-count="' + g.prefix + '">0</span>';
+      var body = document.createElement("div"); body.className = "group-body";
+      var actions = document.createElement("div"); actions.className = "group-actions";
+      var fill = document.createElement("button"); fill.className = "btn-secondary"; fill.type = "button"; fill.textContent = "Mismo valor a todos";
+      fill.onclick = function(){ var v = prompt("Valor:"); if(v === null || !v.trim()) return; document.querySelectorAll('[data-group="' + g.prefix + '"]').forEach(function(i){ i.value = v.trim(); }); updateCounts(); };
+      var clear = document.createElement("button"); clear.className = "btn-secondary"; clear.type = "button"; clear.textContent = "Vaciar grupo";
+      clear.onclick = function(){ document.querySelectorAll('[data-group="' + g.prefix + '"]').forEach(function(i){ i.value = ""; }); updateCounts(); };
+      actions.appendChild(fill); actions.appendChild(clear);
+      var grid = document.createElement("div"); grid.className = "grid";
+      STAT_NAMES.forEach(function(name, idx){
+        var key = g.prefix + "[" + idx + "]";
+        var field = makeField(key, idx + " · " + name);
+        field.querySelector("input").setAttribute("data-group", g.prefix);
+        grid.appendChild(field);
+      });
+      body.appendChild(actions); body.appendChild(grid); details.appendChild(summary); details.appendChild(body); groupsEl.appendChild(details);
+    });
+    updateCounts();
+  }
+
+  function addExtra(k, v, cat, auto){
+    var row = document.createElement("div"); row.className = "grid extra-row"; if(auto) row.setAttribute("data-auto","1"); row.style.marginBottom = "10px";
+    row.innerHTML = '<div class="field"><label>Nombre</label><input type="text" class="extra-key"></div><div class="field"><label>Valor</label><input type="text" class="extra-val"></div><div class="field"><label>Categoría</label><input type="text" class="extra-cat"></div>';
+    row.querySelector(".extra-key").value = k || ""; row.querySelector(".extra-val").value = v || ""; row.querySelector(".extra-cat").value = cat || "config";
+    document.getElementById("extras").appendChild(row);
+  }
+
+  function isPerLevelKey(k){ return /^PerLevelStatsMultiplier_(Player|DinoTamed|DinoTamed_Add|DinoTamed_Affinity|DinoWild)\[\d+\]$/.test(k); }
+  function collectPerLevelStats(){ var s = {}; document.querySelectorAll("[data-key]").forEach(function(i){ var v = i.value.trim(); if(v !== "" && isPerLevelKey(i.getAttribute("data-key"))) s[i.getAttribute("data-key")] = v; }); return s; }
+  function collectConfig(){
+    var c = {};
+    document.querySelectorAll("[data-key]").forEach(function(i){ var v = i.value.trim(); if(v !== "" && !isPerLevelK

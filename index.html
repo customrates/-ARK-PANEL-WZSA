@@ -1,51 +1,551 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARK PANEL · WZSA ALEMÁN</title>
-<style>
-:root{--bg:#08110d;--panel:#142019;--line:#526448;--gold:#d8bb76;--text:#e7e9df;--muted:#aab6a8;--green:#34583b;--red:#713d32}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3022 0,#08110d 48%);color:var(--text);font:16px Arial,sans-serif}
-header{text-align:center;padding:30px 16px 22px;border-bottom:2px solid #8c794b;background:linear-gradient(#15291cdd,#08110d)}header h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(28px,7vw,42px)}header p{color:var(--muted);letter-spacing:2px;font-size:12px}
-main{max-width:900px;margin:auto;padding:14px}.card{background:#142019ed;border:1px solid var(--line);border-radius:14px;padding:17px;margin:16px 0;box-shadow:0 8px 25px #0005}
-h2{font-size:21px;color:var(--gold);border-bottom:1px solid #526448;padding-bottom:11px;margin:0 0 12px}h3{color:#d6dfca;margin:10px 0}
-p,.hint{color:var(--muted);line-height:1.5;font-size:14px}label{display:block;margin:11px 0 6px;color:#c7d0c4;font-size:14px}
-input,textarea{width:100%;background:#080f0b;color:var(--text);border:1px solid #53664f;border-radius:8px;padding:12px;font-size:15px}textarea{min-height:150px;font-family:ui-monospace,monospace;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{background:linear-gradient(#496247,#263d2a);border:1px solid #8e9b72;border-radius:9px;color:white;font-weight:bold;padding:12px 14px;margin:5px 4px 5px 0;cursor:pointer}button.secondary{background:#29352d;border-color:#697766}button.danger{background:var(--red);border-color:#bd7867}button:disabled{opacity:.45;cursor:not-allowed}
-.group{border:1px solid #465745;border-radius:10px;padding:12px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{padding:10px;border-radius:8px;background:#0a120d;color:#b9cbb5;white-space:pre-wrap;overflow-wrap:anywhere;font:13px ui-monospace,monospace}
-.small{font-size:12px;color:#a6b09f}.gold{color:var(--gold)}.filelist button{width:100%;text-align:left;background:#202d23}
-@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding-top:24px}.card{padding:14px}}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARK PANEL · BY WZSA ALEMÁN</title>
+  <style>
+    :root {
+      --bg: #0b120d;
+      --card: #152219;
+      --card-2: #101a13;
+      --border: #2c4433;
+      --accent: #d4af37;
+      --accent-soft: #5c6e46;
+      --text: #e9efe9;
+      --muted: #9fb0a3;
+      --danger: #7a2d2d;
+      --ok: #2e6b3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(180deg, #132418, #0c150e);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 16px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0 0 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin: 10px 0 4px;
+      color: var(--text);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 0.95rem;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      min-height: 170px;
+      resize: vertical;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    button {
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--ok); }
+    button.danger { background: var(--danger); }
+    button.small { padding: 6px 10px; font-size: 0.82rem; }
+    .console {
+      background: #090f0b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow: auto;
+      margin-top: 10px;
+    }
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #233829;
+      color: var(--accent);
+      margin-left: 6px;
+    }
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 24px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
 <body>
-<header><h1>ARK PANEL</h1><p>UNOFFICIAL ARK MOBILE SERVER TOOL</p><strong class="gold">BY WZSA ALEMÁN</strong></header>
-<main>
-<section class="card"><h2>1. Conexión segura</h2><p>El token de Nitrado se guarda únicamente como variable secreta del backend. No lo escribas aquí ni lo publiques.</p><label>URL del backend (Vercel)</label><input id="backend" placeholder="https://tu-proyecto.vercel.app"><label>Contraseña privada del panel</label><input id="panelPass" type="password" placeholder="La contraseña PANEL_PASSWORD"><div class="row"><button onclick="connect()">Probar conexión</button><button class="secondary" onclick="status()">Estado del servidor</button></div><div id="connection" class="status">Backend sin conectar.</div></section>
-<section class="card"><h2>2. Rates principales</h2><p>Se escriben en GameUserSettings.ini, dentro de [ServerSettings]. Deja vacío lo que no quieras cambiar.</p><div class="grid" id="rates"></div></section>
-<section class="card"><h2>3. PerLevelStats</h2><p>Jugador y dinos tameados. Se omiten dinos salvajes, bonus Add y Affinity.</p><div id="stats"></div></section>
-<section class="card"><h2>4. Vista previa de archivos INI</h2><label>GameUserSettings.ini</label><textarea id="previewRates" readonly></textarea><label>Game.ini</label><textarea id="previewStats" readonly></textarea><div class="row"><button onclick="generate()">Generar vista previa</button><button class="secondary" onclick="copyText('previewRates')">Copiar rates</button><button class="secondary" onclick="copyText('previewStats')">Copiar PerLevelStats</button></div></section>
-<section class="card"><h2>5. Buscar archivos del servidor</h2><p>Usa los marcadores de Nitrado o explora una carpeta para encontrar la ubicación real de los archivos .ini.</p><label>Carpeta del servidor</label><input id="dir" value="/"><div class="row"><button onclick="bookmarks()">Ver marcadores</button><button class="secondary" onclick="listFiles()">Explorar carpeta</button></div><div id="files" class="filelist"></div></section>
-<section class="card"><h2>6. Cargar y aplicar configuración</h2><p>Primero carga el archivo existente para no borrar ajustes ajenos. El panel conserva el contenido y agrega o reemplaza solo las claves generadas.</p><label>Ruta completa de GameUserSettings.ini</label><input id="pathRates" placeholder="Selecciona un archivo de la lista"><label>Ruta completa de Game.ini</label><input id="pathStats" placeholder="Selecciona un archivo de la lista"><div class="row"><button class="secondary" onclick="loadConfig('rates')">Cargar GameUserSettings.ini</button><button class="secondary" onclick="loadConfig('stats')">Cargar Game.ini</button></div><div class="row"><button onclick="applyConfig('rates')">Guardar rates en Nitrado</button><button onclick="applyConfig('stats')">Guardar PerLevelStats en Nitrado</button></div><p class="small">La subida reemplaza el archivo completo. El panel intenta crear primero una copia .bak si puede leer el archivo original.</p><button class="danger" onclick="restart()">Reiniciar servidor</button></section>
-<section class="card"><h2>7. Respuesta de API / Consola</h2><div id="console" class="status">Panel listo. Conecta el backend para empezar.</div><button class="secondary" onclick="document.getElementById('console').textContent='Consola limpiada.'">Limpiar consola</button></section>
-</main><footer style="text-align:center;padding:24px;color:#aab6a8">ARK MOBILE SERVER TOOL · <strong class="gold">BY WZSA ALEMÁN</strong></footer>
-<script>
-const rateNames=[["XPMultiplier","Experiencia"],["TamingSpeedMultiplier","Velocidad de tameo"],["MatingIntervalMultiplier","Intervalo de apareamiento"],["EggHatchSpeedMultiplier","Incubación de huevos"],["BabyMatureSpeedMultiplier","Maduración de crías"],["HarvestAmountMultiplier","Cantidad recolectada"],["HarvestHealthMultiplier","Salud de recursos"],["PlayerCharacterWaterDrainMultiplier","Consumo de agua del jugador"],["PlayerCharacterFoodDrainMultiplier","Consumo de comida del jugador"],["DinoCharacterFoodDrainMultiplier","Consumo de comida de dinos"],["DayTimeSpeedScale","Velocidad del día"],["NightTimeSpeedScale","Velocidad de la noche"]];
-const statNames=["Salud","Estamina","Torpidez","Oxígeno","Comida","Agua","Temperatura","Peso","Daño cuerpo a cuerpo","Velocidad","Fortaleza","Fabricación"];
-const groups=[{title:"Jugador",key:"PerLevelStatsMultiplier_Player"},{title:"Dinos tameados",key:"PerLevelStatsMultiplier_DinoTamed"}];const $=id=>document.getElementById(id);const log=m=>$("console").textContent="["+new Date().toLocaleTimeString()+"] "+m+"\n"+$ ("console").textContent;
-function base(){return $("backend").value.trim().replace(/\/+$/ ,"")}function headers(){return {"Content-Type":"application/json","X-Panel-Password":$("panelPass").value}}
-async function apiGet(action,params={}){const u=new URL(base()+"/api/nitrado");u.searchParams.set("action",action);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u,{headers:headers()});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||"Error de conexión");return j}
-async function apiPost(data){const r=await fetch(base()+"/api/nitrado",{method:"POST",headers:headers(),body:JSON.stringify(data)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||"Error de conexión");return j}
-function need(){if(!base()||!$("panelPass").value)throw Error("Completa la URL del backend y la contraseña del panel.")}
-function init(){rateNames.forEach(([k,n])=>{const d=document.createElement("div");d.innerHTML='<label>'+n+'</label><input type="number" step="any" data-rate="'+k+'" placeholder="Sin cambio">';$("rates").appendChild(d)});groups.forEach(g=>{const box=document.createElement("div");box.className="group";box.innerHTML="<h3>"+g.title+"</h3><div class=grid></div>";statNames.forEach((n,i)=>{const d=document.createElement("div");d.innerHTML='<label>'+i+' · '+n+'</label><input type="number" step="any" data-stat="'+g.key+'" data-index="'+i+'" placeholder="Sin cambio">';box.querySelector(".grid").appendChild(d)});$("stats").appendChild(box)});document.addEventListener("input",e=>{if(e.target.matches("[data-rate],[data-stat]"))generate()});generate()}
-function generate(){const r=["[ServerSettings]"];document.querySelectorAll("[data-rate]").forEach(e=>{if(e.value.trim()!=="")r.push(e.dataset.rate+"="+e.value.trim())});$("previewRates").value=r.length>1?r.join("\n"):"; Sin rates configurados.";const s=["[/Script/ShooterGame.ShooterGameMode]"];groups.forEach(g=>document.querySelectorAll('[data-stat="'+g.key+'"]').forEach(e=>{if(e.value.trim()!=="")s.push(g.key+"["+e.dataset.index+"]="+e.value.trim())}));$("previewStats").value=s.length>1?s.join("\n"):"; Sin PerLevelStats configurados."}
-async function connect(){try{need();const j=await apiGet("status");$("connection").textContent="Conectado con Nitrado.\n"+JSON.stringify(j.data?.gameserver||j.data,null,2);log("Conexión correcta con Nitrado.")}catch(e){$("connection").textContent=e.message;log(e.message)}}
-async function status(){try{need();const j=await apiGet("status");$("connection").textContent=JSON.stringify(j.data?.gameserver||j.data,null,2);log("Estado del servidor actualizado.")}catch(e){log(e.message)}}
-async function bookmarks(){try{need();const j=await apiGet("bookmarks");renderFiles(j.data?.bookmarks||j.data||[]);log("Marcadores recibidos de Nitrado.")}catch(e){log(e.message)}}
-async function listFiles(){try{need();const j=await apiGet("files",{dir:$("dir").value.trim()});renderFiles(j.data?.entries||j.data||[]);log("Lista de archivos recibida.")}catch(e){log(e.message)}}
-function renderFiles(items){const el=$("files");el.innerHTML="";if(!Array.isArray(items)||!items.length){el.textContent="No se encontraron elementos.";return}items.forEach(item=>{const path=item.path||item.name||item.entry||"";const name=item.name||path;const b=document.createElement("button");b.textContent=(item.type==="dir"?"📁 ":"📄 ")+name+" — seleccionar";b.onclick=()=>{const full=path.startsWith("/")?path:("/"+path);if(/GameUserSettings\.ini$/i.test(full))$("pathRates").value=full;else if(/Game\.ini$/i.test(full))$("pathStats").value=full;else $("dir").value=full;log("Ruta seleccionada: "+full)};el.appendChild(b)})}
-async function loadConfig(which){try{need();const path=which==="rates"?$("pathRates").value.trim():$("pathStats").value.trim();if(!path)throw Error("Selecciona primero la ruta del archivo.");const j=await apiGet("read",{file:path});if(which==="rates")window.originalRates=j.content||"";else window.originalStats=j.content||"";log("Archivo cargado: "+path+". Contenido original preparado.");alert("Archivo cargado correctamente. Ya puedes aplicar los cambios.")}catch(e){log(e.message);alert(e.message)}}
-function mergeIni(original,generated){const lines=original.split(/\r?\n/);const gen=generated.split(/\r?\n/).filter(x=>x&&!x.startsWith(";"));const section=gen[0];const keys=gen.slice(1).map(x=>x.split("=")[0]);let out=[],inSection=false,inserted=false;for(const line of lines){const m=line.match(/^\s*\[(.+)\]\s*$/);if(m){if(inSection&&!inserted){out.push(...gen.slice(1));inserted=true}inSection=m[1].toLowerCase()===section.slice(1,-1).toLowerCase();out.push(line);continue}if(inSection&&keys.some(k=>line.trim().toLowerCase().startsWith(k.toLowerCase()+"=")))continue;out.push(line)}if(!inserted){if(out.length&&out[out.length-1]!=="")out.push("");out.push(section,...gen.slice(1))}return out.join("\n")}
-async function applyConfig(which){try{need();generate();const path=which==="rates"?$("pathRates").value.trim():$("pathStats").value.trim();if(!path)throw Error("Indica la ruta completa del archivo.");const generated=which==="rates"?$("previewRates").value:$("previewStats").value;if(generated.startsWith("; Sin"))throw Error("No hay valores para guardar.");const original=which==="rates"?window.originalRates:window.originalStats;if(typeof original!=="string")throw Error("Primero pulsa Cargar para leer el archivo actual y conservar sus demás ajustes.");if(!confirm("Se subirá "+path+" a Nitrado. Se reemplaza el archivo completo; revisa que la ruta sea correcta. ¿Continuar?"))return;const merged=mergeIni(original,generated);try{await apiPost({action:"upload",file:path+".bak",content:original});log("Copia de seguridad creada: "+path+".bak")}catch(e){log("No se pudo crear copia .bak: "+e.message);if(!confirm("No se pudo crear copia de seguridad. ¿Quieres continuar de todos modos?"))return}const j=await apiPost({action:"upload",file:path,content:merged});if(which==="rates")window.originalRates=merged;else window.originalStats=merged;log(j.message+" "+path)}catch(e){log("ERROR: "+e.message);alert(e.message)}}
-async function restart(){try{need();if(!confirm("¿Confirmas enviar a Nitrado la orden de reiniciar el servidor? Puede desconectar a los jugadores."))return;const j=await apiPost({action:"restart"});log(j.message||"Solicitud de reinicio enviada.")}catch(e){log(e.message);alert(e.message)}}
-async function copyText(id){try{await navigator.clipboard.writeText($(id).value);log("Texto copiado.")}catch{$(id).select();log("Selecciona y copia el texto manualmente.")}}
-init();
-</script></body></html>
+  <header>
+    <h1>ARK PANEL</h1>
+    <p>UNOFFICIAL ARK MOBILE SERVER TOOL · BY WZSA ALEMÁN</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. CONEXIÓN SEGURA + PERFILES + ADMIN -->
+    <section class="card" id="sec-auth">
+      <h2>1. Conexión segura y perfiles</h2>
+      <p class="sub">Inicia sesión o crea un perfil. El administrador puede ver, activar o eliminar perfiles.</p>
+
+      <div id="auth-login-box">
+        <div class="row">
+          <div>
+            <label>Usuario</label>
+            <input id="login-user" type="text" placeholder="Ej: admin o staff1" autocomplete="username" />
+          </div>
+          <div>
+            <label>Contraseña</label>
+            <input id="login-pass" type="password" placeholder="Tu contraseña" autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="primary" id="btn-login">Iniciar sesión</button>
+          <button id="btn-toggle-register">Crear perfil</button>
+        </div>
+
+        <div id="register-box" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <p class="sub">Nuevo perfil (queda activo o bloqueado según el admin)</p>
+          <div class="row">
+            <div>
+              <label>Nuevo usuario</label>
+              <input id="reg-user" type="text" placeholder="Nombre de usuario" />
+            </div>
+            <div>
+              <label>Nueva contraseña</label>
+              <input id="reg-pass" type="password" placeholder="Contraseña" />
+            </div>
+          </div>
+          <button class="primary" id="btn-register" style="margin-top:10px; width:100%;">Registrar perfil</button>
+        </div>
+      </div>
+
+      <div id="auth-session-box" class="hidden">
+        <div class="profile-item">
+          <div>
+            <strong id="session-label">Sesión activa</strong>
+            <span class="badge" id="session-role">USER</span>
+          </div>
+          <button class="danger small" id="btn-logout">Cerrar sesión</button>
+        </div>
+
+        <div id="backend-config-box">
+          <label>URL del backend (Vercel)</label>
+          <input id="backend-url" type="url" value="https://ark-panel-wzsa-ark-cc54.vercel.app" />
+
+          <label>Contraseña privada del panel (PANEL_PASSWORD)</label>
+          <input id="panel-password" type="password" placeholder="Solo admin/configuración" />
+
+          <div class="row">
+            <button class="primary" id="btn-test">Probar conexión</button>
+            <button id="btn-status">Estado del servidor</button>
+          </div>
+          <div class="console" id="status-output">Listo para conectar.</div>
+        </div>
+
+        <details id="admin-panel" class="hidden">
+          <summary>Panel de Administrador · Ver perfiles <span class="badge" id="profiles-count">0</span></summary>
+          <div id="profiles-list"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 2. RATES AMPLIADOS -->
+    <section class="card">
+      <h2>2. Rates principales y avanzados</h2>
+      <p class="sub">Se aplican directo a <code>GameUserSettings.ini</code> dentro de <code>[ServerSettings]</code>. Deja vacío lo que no quieras cambiar.</p>
+      <div id="rates-container" class="row"></div>
+    </section>
+
+    <!-- 3. PERLEVELSTATS PLEGABLE -->
+    <section class="card">
+      <h2>3. PerLevelStats (desplegable)</h2>
+      <p class="sub">Toca para desplegar y evitar textos largos. Jugador y dinos domesticados.</p>
+
+      <details>
+        <summary>Jugador (Player)</summary>
+        <div id="stats-player" class="row"></div>
+      </details>
+
+      <details>
+        <summary>Dinos domesticados (Tamed)</summary>
+        <div id="stats-tamed" class="row"></div>
+      </details>
+    </section>
+
+    <!-- 4. VISTA PREVIA INI + APLICACIÓN DIRECTA -->
+    <section class="card">
+      <h2>4. Vista previa y aplicación directa</h2>
+
+      <div class="flex-between">
+        <label style="margin:0;">GameUserSettings.ini</label>
+        <button class="small" id="btn-copy-gus">Copiar GameUserSettings</button>
+      </div>
+      <textarea id="preview-gus" readonly></textarea>
+
+      <div class="flex-between">
+        <label style="margin:0;">Game.ini</label>
+        <button class="small" id="btn-copy-game">Copiar Game.ini</button>
+      </div>
+      <textarea id="preview-game" readonly></textarea>
+
+      <div class="row">
+        <button class="primary" id="btn-apply-direct">Aplicar directo en Nitrado</button>
+        <button class="danger" id="btn-apply-restart">Aplicar + Reiniciar servidor</button>
+      </div>
+    </section>
+
+    <!-- 5 (ANTES 7). CONSOLA -->
+    <section class="card">
+      <h2>5. Respuesta de API / Consola</h2>
+      <div class="console" id="console-output">Panel listo. Inicia sesión para empezar.</div>
+      <div class="flex-between">
+        <button class="small" id="btn-clear-console">Limpiar consola</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>ARK MOBILE SERVER TOOL · BY WZSA ALEMÁN</footer>
+
+  <script>
+    const STORAGE_USERS = "ark_panel_users_v1";
+    const STORAGE_SESSION = "ark_panel_session_v1";
+    const STORAGE_BACKEND = "ark_panel_backend_v1";
+
+    const RATES = [
+      { key: "XPMultiplier", es: "Experiencia", dir: "(número mayor, aumenta)", def: "40" },
+      { key: "TamingSpeedMultiplier", es: "Velocidad de tameo", dir: "(número mayor, aumenta)", def: "40" },
+      { key: "MatingIntervalMultiplier", es: "Intervalo de apareamiento", dir: "(número menor, acelera)", def: "0.2" },
+      { key: "EggHatchSpeedMultiplier", es: "Incubación de huevos", dir: "(número mayor, acelera)", def: "40" },
+      { key: "BabyMatureSpeedMultiplier", es: "Maduración de crías", dir: "(número mayor, acelera)", def: "40" },
+      { key: "BabyImprintingSpeedScale", es: "Velocidad de impronta", dir: "(número mayor, aumenta)", def: "" },
+      { key: "HarvestAmountMultiplier", es: "Cantidad recolectada", dir: "(número mayor, aumenta)", def: "40" },
+      { key: "HarvestHealthMultiplier", es: "Salud de recursos", dir: "(número mayor, duran más)", def: "" },
+      { key: "ResourcesRespawnPeriodMultiplier", es: "Reaparición de recursos", dir: "(número menor, acelera)", def: "" },
+      { key: "PlayerCharacterWaterDrainMultiplier", es: "Consumo de agua (jugador)", dir: "(número menor, baja gasto)", def: "" },
+      { key: "PlayerCharacterFoodDrainMultiplier", es: "Consumo de comida (jugador)", dir: "(número menor, baja gasto)", def: "" },
+      { key: "DinoCharacterFoodDrainMultiplier", es: "Consumo de comida (dinos)", dir: "(número menor, baja gasto)", def: "" },
+      { key: "CraftingSpeedMultiplier", es: "Velocidad de crafteo", dir: "(número mayor, acelera)", def: "" },
+      { key: "SupplyCrateLootQualityMultiplier", es: "Calidad de drops/cajas", dir: "(número mayor, mejora)", def: "" },
+      { key: "FishingLootQualityMultiplier", es: "Calidad de pesca", dir: "(número mayor, mejora)", def: "" },
+      { key: "DayTimeSpeedScale", es: "Velocidad de día", dir: "(número mayor, acelera)", def: "1" },
+      { key: "NightTimeSpeedScale", es: "Velocidad de noche", dir: "(número mayor, acelera)", def: "1" },
+      { key: "CropGrowthSpeedMultiplier", es: "Crecimiento de cultivos", dir: "(número mayor, acelera)", def: "" },
+      { key: "PoopIntervalMultiplier", es: "Intervalo de heces/fertilizante", dir: "(número menor, acelera)", def: "" }
+    ];
+
+    const STATS = [
+      "0 · Salud (Health)",
+      "1 · Estamina (Stamina)",
+      "2 · Torpidez (Torpidity)",
+      "3 · Oxígeno (Oxygen)",
+      "4 · Comida (Food)",
+      "5 · Agua (Water)",
+      "6 · Temperatura (Temperature)",
+      "7 · Peso (Weight)",
+      "8 · Daño melee (Melee)",
+      "9 · Velocidad (Speed)",
+      "10 · Fortaleza (Fortitude)",
+      "11 · Crafteo (Crafting)"
+    ];
+
+    function logConsole(msg) {
+      const el = document.getElementById("console-output");
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      el.textContent = `[${time}] ${msg}\n` + el.textContent;
+    }
+
+    function getUsers() {
+      const raw = localStorage.getItem(STORAGE_USERS);
+      if (!raw) {
+        const initial = [
+          { username: "admin", password: "changeme123", role: "admin", active: true }
+        ];
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(initial));
+        return initial;
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+    }
+
+    function getSession() {
+      return JSON.parse(localStorage.getItem(STORAGE_SESSION) || "null");
+    }
+
+    function buildRatesUI() {
+      const wrap = document.getElementById("rates-container");
+      RATES.forEach((r) => {
+        const box = document.createElement("div");
+        box.innerHTML = `
+          <label>${r.es} <span style="color:var(--muted);font-size:0.8rem;">(${r.key})</span></label>
+          <div class="hint">${r.dir}</div>
+          <input type="text" data-rate="${r.key}" value="${r.def}" placeholder="Sin cambio" />
+        `;
+        wrap.appendChild(box);
+      });
+    }
+
+    function buildStatsUI() {
+      const pWrap = document.getElementById("stats-player");
+      const tWrap = document.getElementById("stats-tamed");
+      STATS.forEach((label, idx) => {
+        const pBox = document.createElement("div");
+        pBox.innerHTML = `<label>${label}</label><input type="text" data-stat-player="${idx}" placeholder="Sin cambio" />`;
+        pWrap.appendChild(pBox);
+
+        const tBox = document.createElement("div");
+        tBox.innerHTML = `<label>${label}</label><input type="text" data-stat-tamed="${idx}" placeholder="Sin cambio" />`;
+        tWrap.appendChild(tBox);
+      });
+    }
+
+    function updatePreviews() {
+      const lines = ["[ServerSettings]"];
+      document.querySelectorAll("[data-rate]").forEach((inp) => {
+        const val = inp.value.trim();
+        if (val !== "") lines.push(`${inp.dataset.rate}=${val}`);
+      });
+      document.getElementById("preview-gus").value = lines.join("\n");
+
+      const gameLines = ["[/Script/ShooterGame.ShooterGameMode]"];
+      document.querySelectorAll("[data-stat-player]").forEach((inp) => {
+        const val = inp.value.trim();
+        if (val !== "") gameLines.push(`PerLevelStatsMultiplier_Player[${inp.dataset.statPlayer}]=${val}`);
+      });
+      document.querySelectorAll("[data-stat-tamed]").forEach((inp) => {
+        const val = inp.value.trim();
+        if (val !== "") gameLines.push(`PerLevelStatsMultiplier_DinoTamed[${inp.dataset.statTamed}]=${val}`);
+      });
+      document.getElementById("preview-game").value = gameLines.join("\n");
+    }
+
+    function renderAdminProfiles() {
+      const session = getSession();
+      const adminBox = document.getElementById("admin-panel");
+      if (!session || session.role !== "admin") {
+        adminBox.classList.add("hidden");
+        return;
+      }
+      adminBox.classList.remove("hidden");
+      const users = getUsers();
+      document.getElementById("profiles-count").textContent = String(users.length);
+      const list = document.getElementById("profiles-list");
+      list.innerHTML = "";
+      users.forEach((u) => {
+        const item = document.createElement("div");
+        item.className = "profile-item";
+        item.innerHTML = `
+          <div>
+            <strong>${u.username}</strong>
+            <span class="badge">${u.role}</span>
+            <span class="badge">${u.active ? "activo" : "bloqueado"}</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="small" data-toggle="${u.username}">${u.active ? "Bloquear" : "Activar"}</button>
+            ${u.username !== "admin" ? `<button class="danger small" data-del="${u.username}">Eliminar</button>` : ""}
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      list.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.onclick = () => {
+          const usersNow = getUsers().map((x) =>
+            x.username === btn.dataset.toggle ? { ...x, active: !x.active } : x
+          );
+          saveUsers(usersNow);
+          renderAdminProfiles();
+        };
+      });
+
+      list.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.onclick = () => {
+          const usersNow = getUsers().filter((x) => x.username !== btn.dataset.del);
+          saveUsers(usersNow);
+          renderAdminProfiles();
+        };
+      });
+    }
+
+    function renderAuthState() {
+      const session = getSession();
+      const loginBox = document.getElementById("auth-login-box");
+      const sessionBox = document.getElementById("auth-session-box");
+      const backendCfg = document.getElementById("backend-config-box");
+
+      if (!session) {
+        loginBox.classList.remove("hidden");
+        sessionBox.classList.add("hidden");
+        return;
+      }
+
+      loginBox.classList.add("hidden");
+      sessionBox.classList.remove("hidden");
+      document.getElementById("session-label").textContent = `Usuario: ${session.username}`;
+      document.getElementById("session-role").textContent = session.role.toUpperCase();
+
+      const savedBackend = JSON.parse(localStorage.getItem(STORAGE_BACKEND) || "{}");
+      if (savedBackend.url) document.getElementById("backend-url").value = savedBackend.url;
+      if (session.role === "admin" && savedBackend.password) {
+        document.getElementById("panel-password").value = savedBackend.password;
+      }
+      backendCfg.classList.toggle("hidden", session.role !== "admin" && !savedBackend.url);
+      renderAdminProfiles();
+      logConsole(`Sesión iniciada como ${session.username} (${session.role}).`);
+    }
+
+    function getBackendCreds() {
+      const savedBackend = JSON.parse(localStorage.getItem(STORAGE_BACKEND) || "{}");
+      const urlInput = document.getElementById("backend-url").value.trim().replace(/\/+$/, "");
+      const passInput = document.getElementById("panel-password").value.trim();
+      const session = getSession();
+
+      if (session?.role === "admin" && (urlInput || passInput)) {
+        localStorage.setItem(STORAGE_BACKEND, JSON.stringify({
+          url: urlInput || savedBackend.url || "",
+          password: passInput || savedBackend.password || ""
+        }));
+      }
+
+      const baseUrl = urlInput || savedBackend.url;
+      const panelPass = passInput || savedBackend.password || "";
+      if (!baseUrl) throw new Error("Falta la URL del backend en Vercel.");
+      return { baseUrl, panelPass };
+    }
+
+    async function callBackend(method, action) {
+      const { baseUrl, panelPass } = getBackendCreds();
+      const res = await fetch(`${baseUrl}/api/nitrado?action=${encodeURIComponent(action)}`, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Panel-Password": panelPass
+        }
+      });
+      return await res.text();
+    }
+
+    async function applyDirectToNitrado(restart = false) {
+      const { baseUrl, panelPass } = getBackendCreds();
+      const gusEntries = {};
+      document.querySelectorAll("[data-rate]").forEach((inp) => {
+        const v = inp.value.trim();
+        if (v !== "") gusEntries[inp.dataset.rate] = v;
+      });
+
+      const gameEntries = {};
+      document.querySelectorAll("[data-stat-player]").forEach((inp) => {
+        const v = inp.value.trim();
+        if (v !== "") gameEntries[`PerLevelStatsMultiplier_Player[${inp.dataset.statPlayer}]`] = v;
+      });
+      document.querySelectorAll("[data-stat-tamed]").forEach((inp) => {
+        const v = inp.value.trim();
+        if (v !
